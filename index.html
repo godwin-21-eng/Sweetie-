@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marie 💖</title>
+
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffb6c1, #d8b4f8);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.container { width: 100%; max-width: 420px; padding: 20px; text-align: center; }
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  animation: fadeIn 1s ease;
+}
+
+h2 { margin-bottom: 20px; }
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn { background: #fff; color: #d63384; font-weight: bold; }
+
+#non { background: #ff4d6d; color: #fff; position: relative; }
+
+.hidden { display: none; }
+
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+/* 💖 Cœurs */
+.heart { position: absolute; color: pink; font-size: 20px; animation: float 6s linear infinite; }
+@keyframes float { 0% {transform: translateY(100vh) scale(1); opacity: 1;} 100% {transform: translateY(-10vh) scale(1.5); opacity: 0;} }
+
+video { width: 100%; height: 100vh; object-fit: cover; }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+
+  <!-- Q1 -->
+  <div class="card" id="q1">
+    <h2>Marie, quand tu te regardes dans le miroir, tu te trouves :</h2>
+    <button class="btn" onclick="next(2)">🌸 Naturellement belle</button>
+    <button class="btn" onclick="next(2)">✨ Élégante sans effort</button>
+    <button class="btn" onclick="next(2)">👑 Différente des autres</button>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card hidden" id="q2">
+    <h2>Les gens te trouvent souvent :</h2>
+    <button class="btn" onclick="next(3)">💫 Inspirante</button>
+    <button class="btn" onclick="next(3)">😊 Magnétique</button>
+    <button class="btn" onclick="next(3)">😌 Intimidante (parce que trop bien)</button>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card hidden" id="q3">
+    <h2>Ce qui te rend spéciale :</h2>
+    <button class="btn" onclick="next(4)">💖 Ton cœur</button>
+    <button class="btn" onclick="next(4)">🧠 Ta mentalité</button>
+    <button class="btn" onclick="next(4)">✨ Ta façon d’être</button>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card hidden" id="q4">
+    <h2>Veux-tu avoir un gars qui t’aime vraiment ?</h2>
+    <button class="btn" onclick="enableVideo()">OUI</button>
+    <button id="non">NON</button>
+  </div>
+
+</div>
+
+<!-- VIDEO -->
+<div id="videoBox" class="hidden">
+  <video id="myVideo" src="marie.mp4" playsinline></video>
+</div>
+
+<script>
+function next(n) {
+  document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+  document.getElementById('q'+n).classList.remove('hidden');
+}
+
+/* Bouton NON qui fuit */
+const non = document.getElementById('non');
+non.addEventListener('touchstart', moveButton);
+non.addEventListener('mouseover', moveButton);
+
+function moveButton() {
+  non.style.transform = `translate(${Math.random()*120-60}px, ${Math.random()*120-60}px)`;
+  setTimeout(showMessage, 800);
+}
+
+/* Message + vidéo */
+function showMessage() {
+  document.getElementById('app').innerHTML = `
+    <div class="card">
+      <h2>Tu ne peux pas fuir ce message…<br>Tu es très belle pour être célibataire 💖</h2>
+    </div>
+  `;
+  setTimeout(enableVideo, 1500);
+}
+
+/* Lancer la vidéo avec son au premier touch */
+function enableVideo() {
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('videoBox').classList.remove('hidden');
+  createHearts();
+
+  const video = document.getElementById('myVideo');
+  video.play().catch(() => {
+    // Forcer la lecture au premier tap
+    document.body.addEventListener("touchstart", () => { video.play(); }, { once:true });
+  });
+}
+
+/* Cœurs animés */
+function createHearts() {
+  for(let i=0;i<30;i++){
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.animationDuration = (3 + Math.random()*4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
